@@ -156,6 +156,14 @@ the files in
 `src/py_cipro/research_data/`. Rebuild and test the wheel to check the
 packaged routes. [Dashboard guide](dashboard.md)
 
+The seven JSON receipts shared with the dashboard (`atlas-comparison`,
+`bicubic-exact`, `chern-audit`, `cubic-refinement`, `index-divisibility`,
+`integral-invariants`, and `manuscript-analysis`) are authoritative in
+`data/`. The packaging step copies them into `src/py_cipro/research_data/`.
+After regenerating `data/`, either run the packaging step or copy the
+regenerated files into `src/py_cipro/research_data/`; the offline
+`tests/test_research_data.py` fails until both locations match.
+
 ## Cite and archive a version
 
 The render writes the GitHub tag URL into the manuscript and validates it

@@ -30,7 +30,8 @@ class NativeDispatchTests(unittest.TestCase):
         self.assertLessEqual(NATIVE_MODIFICATIONS.keys(), set(MODIFICATIONS))
         self.assertEqual((PROJECT / "docs/concordance.md").read_text(), render())
         for name in ("python", "wolfram"):
-            self.assertEqual(list((PROJECT / "docs" / name).iterdir()), [PROJECT / "docs" / name / "api.md"])
+            files = {path.name for path in (PROJECT / "docs" / name).iterdir() if path.is_file()}
+            self.assertEqual(files, {"AGENTS.md", "README.md", "api.md"})
 
     def test_native_methods_work_without_allocating_a_kernel(self):
         with patch("py_cipro._client.WolframLanguageSession") as kernel:

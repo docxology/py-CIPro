@@ -93,4 +93,8 @@ WOLFRAM_KERNEL='/path/to/WolframKernel' py-cipro-qualify > native-qualification.
 WOLFRAM_KERNEL='/path/to/WolframKernel' python -m unittest discover -s tests -p 'test_live.py' -v
 ```
 
-The offline suite checks archive integrity and scientific fixtures, source-to-catalog coverage, the loopback API, and the Python-to-WXF boundary. The qualification command emits a JSON receipt with the release digest, kernel version, system ID, and results for the quintic, bicubic, tetraquadric, and native dataset count. The live suite runs when `WOLFRAM_KERNEL` is set and checks CIPro computations and dataset access in the activated kernel. Binary datasets use Wolfram `DumpSave` and require a compatible kernel/system.
+The offline suite checks archive integrity and scientific fixtures, source-to-catalog coverage, the loopback API, the Python-to-WXF boundary, and that the packaged research receipts match `data/`. The qualification command emits a JSON receipt with the release digest, kernel version, system ID, and results for the quintic, bicubic, tetraquadric, and native dataset count. The live suite runs when `WOLFRAM_KERNEL` is set and checks CIPro computations and dataset access in the activated kernel. Binary datasets use Wolfram `DumpSave` and require a compatible kernel/system.
+
+## Security
+
+Report suspected vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Do not open a public issue containing credentials, cloud tokens, or private diagnostics.
