@@ -55,7 +55,7 @@ def main():
                 result = run_operation(client, request, "python")
     except NativeUnsupportedError as exc:
         result = {"kind": "unsupported", "error": str(exc)[:800]}
-    except (ArithmeticError, KeyError, TypeError, ValueError) as exc:
+    except (ArithmeticError, KeyError, LookupError, TypeError, ValueError) as exc:
         result = {"kind": "input", "error": str(exc)[:800]}
     encoded = json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
     if len(encoded) > MAX_RESPONSE:

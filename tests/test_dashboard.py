@@ -624,6 +624,14 @@ class DashboardTests(unittest.TestCase):
             with self.subTest(payload=bad):
                 self.assertEqual(self.post(bad, "/api/run")[0], 400)
 
+    def test_out_of_range_data_index_is_a_bad_request(self):
+        for index in (0, -1, 999999):
+            with self.subTest(index=index):
+                body = {"kind": "function", "name": "Data", "args": ["Cicy3", index], "options": {}, "backend": "python"}
+                status, _, payload = self.post(body, "/api/run")
+                self.assertEqual(status, 400)
+                self.assertIn("Cicy3 indices range", json.loads(payload)["error"])
+
     def test_auto_fallback_decodes_original_symbolic_tags_for_wolfram(self):
         geometry = {"Conf": [[2]], "DimPs": [1], "LBS": [[0]], "AmbCoords": [[{"$symbol": "a"}, {"$symbol": "b"}]]}
         body = {"kind": "modification", "name": "CohLBS", "args": [geometry], "options": {"Modulus": 3}}

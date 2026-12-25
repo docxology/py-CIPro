@@ -75,6 +75,9 @@ class NativeDispatchTests(unittest.TestCase):
             ci.Data("Cicy3", wlexpr('#["Euler"] == -200 &'))
         with self.assertRaises(NativeUnsupportedError):
             ci.Data("Cicy4", "Length")
+        for index in (0, -1, 999999):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                ci.Data("Cicy3", index)
 
     def test_exact_affine_jacobian_checks_and_released_types(self):
         ci = CIPro(backend="python")
