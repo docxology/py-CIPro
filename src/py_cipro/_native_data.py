@@ -23,7 +23,7 @@ def native_data(dataset, condition, keys=(), /):
         return len(rows)
     if type(condition) is int:
         if not 1 <= condition <= len(rows):
-            raise IndexError(f"Cicy3 indices range from 1 to {len(rows)}.")
+            raise ValueError(f"Cicy3 indices range from 1 to {len(rows)}.")
         return_one = True
         selected = (rows[condition - 1],)
     else:
