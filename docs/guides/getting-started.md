@@ -1,6 +1,6 @@
 # Getting started — py-CIPro
 
-Python >= 3.11; install with `python -m pip install -e .` (requests, sympy, wolframclient; optional Wolfram kernel for the Wolfram client tests). CI runs the unittest suite.
+Python >= 3.11; install with `uv sync --locked` (or `python -m pip install -e .` for requests, sympy and wolframclient; optional Wolfram kernel for the Wolfram client tests). CI runs the unittest suite against the locked environment on Python 3.11-3.14.
 
 ## Repository layout
 
