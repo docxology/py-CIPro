@@ -1,5 +1,6 @@
 """Python bindings for the upstream CIPro Wolfram Language package."""
 
+__version__ = "0.9.3"
 from wolframclient.language import wl, wlexpr
 
 from ._catalog import FUNCTIONS, MODIFICATIONS, PROPERTIES

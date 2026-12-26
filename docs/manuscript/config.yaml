@@ -2,6 +2,7 @@ manuscript_dir: docs/manuscript
 
 paper:
   title: "py-CIPro: Exact geometry of complete-intersection Calabi–Yau threefolds"
+  version: "0.9.3"
   date: "2026-11-18"
   cover:
     image: "cover/graphical-abstract.pdf"
@@ -30,3 +31,17 @@ render:
     epub: false
 publication:
   doi: "10.5281/zenodo.24352380"
+
+# Canonical ordered section list for the docxology public-repository standard
+# and scripts/render_manuscript.py.
+# Token-hydrated sections live in docs/manuscript/resolved/; the top-level sources are the template inputs.
+files:
+  - "resolved/00_abstract.md"
+  - "resolved/01_interface.md"
+  - "resolved/02_reproducibility.md"
+  - "resolved/03_catalog.md"
+  - "resolved/04_integral_invariants.md"
+  - "resolved/05_methods.md"
+  - "resolved/06_verification.md"
+  - "resolved/07_scholarship.md"
+  - "resolved/99_references.md"

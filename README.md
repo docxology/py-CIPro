@@ -98,3 +98,7 @@ The offline suite checks archive integrity and scientific fixtures, source-to-ca
 ## Security
 
 Report suspected vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Do not open a public issue containing credentials, cloud tokens, or private diagnostics.
+
+## License and citation
+
+py-CIPro is released under GPL-3.0-only (see [LICENSE](LICENSE)); cite it using [CITATION.cff](CITATION.cff). Documentation lives under [docs/](docs/README.md), including the [documentation index](docs/documentation-index.md), [verification notes](docs/verification.md), and combined [API reference](docs/api/README.md).
