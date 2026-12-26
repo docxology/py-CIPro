@@ -6,6 +6,11 @@ All notable changes to `py-CIPro` are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Committed `uv.lock` for reproducible dependency resolution and switched CI to `uv sync --locked` (with cache) across the Python 3.11-3.14 matrix.
+- Added `.python-version` (3.14) and used it for the compliance job setup.
+
 ## [0.9.3] - 2026-12-26
 
 ### Added

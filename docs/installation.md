@@ -1,6 +1,15 @@
 # Install and verify py-CIPro
 
-Install from a source checkout with Python 3.11 or later.
+Install from a source checkout with Python 3.11 or later. The committed
+`uv.lock` pins the dependency versions used by CI; `.python-version` selects
+the repository's development interpreter (3.14).
+
+```sh
+uv sync --locked
+uv run python -m unittest discover -s tests -v
+```
+
+Or use a plain virtual environment:
 
 ```sh
 python -m venv .venv
