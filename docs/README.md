@@ -4,8 +4,9 @@ py-CIPro interfaces with the pinned CIPro Wolfram Language release and
 implements selected complete-intersection geometry operations in Python.
 
 - [Install and choose a backend](installation.md) for local setup and verification.
-- [API index](api.md) and [method concordance](concordance.md) map the Python
-  and Wolfram entry points and their supported domains.
+- [API index](api.md), the generated [API reference directory](api/README.md)
+  (`docs/api/index.md`), and the [method concordance](concordance.md) map the
+  Python and Wolfram entry points and their supported domains.
 - [Dashboard](dashboard.md) explains the local archive explorer, method lab,
   and packaged manuscript.
 - [Research data](research.md) explains the pinned CICY archive, record fields,
