@@ -19,5 +19,5 @@ is tied to its [original provenance record](../../src/py_cipro/research_data/pro
 ## Repository-standard render path
 
 `docs/manuscript/config.yaml` lists the canonical ordered section `files` for the docxology public-repository standard. Validate and render an offline Markdown/HTML edition with `python scripts/render_manuscript.py --root . --validate-only` and `python scripts/render_manuscript.py --root . --formats md,html`; rendered output and `render_manifest.json` go to `output/manuscript/` and are regenerable.
-Sections contain `{{TOKEN}}` markers hydrated from catalogue/analysis evidence by the repository manuscript scripts; `config.yaml` lists the token-free hydrated sections under `docs/manuscript/resolved/` for the standard renderer.
+Sections contain double-brace template tokens hydrated from catalogue/analysis evidence by the repository manuscript scripts; `config.yaml` lists the token-free hydrated sections under `docs/manuscript/resolved/` for the standard renderer.
 

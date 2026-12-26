@@ -1,6 +1,6 @@
 # Manuscript rendering — py-CIPro
 
-Sections contain `{{TOKEN}}` markers hydrated from catalogue/analysis evidence by the repository manuscript scripts; `config.yaml` lists the token-free hydrated sections under `docs/manuscript/resolved/` for the standard renderer.
+Sections contain double-brace template tokens hydrated from catalogue/analysis evidence by the repository manuscript scripts; `config.yaml` lists the token-free hydrated sections under `docs/manuscript/resolved/` for the standard renderer.
 
 ## Commands
 
