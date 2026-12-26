@@ -16,3 +16,4 @@ and public methods with signatures and docstring summaries.
 - Entry points and scripts: console scripts `py-cipro-cloud`, `py-cipro-dashboard`, `py-cipro-qualify`; scripts/ analysis and figure generators
 - Repository guides: docs/python/api.md, docs/wolfram/api.md, docs/concordance.md, docs/installation.md
 - Related documentation: [../documentation-index.md](../documentation-index.md) and [../manuscript/README.md](../manuscript/README.md)
+- Overview and backend selection: [../api.md](../api.md)
