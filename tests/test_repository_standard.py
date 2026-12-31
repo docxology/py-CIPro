@@ -146,7 +146,9 @@ def test_version_consistency() -> None:
         f"newest CHANGELOG heading {released[:1]} != {version}"
     )
     config = _read("docs/manuscript/config.yaml")
-    assert _paper_version(config), "manuscript paper.version missing"
+    assert _paper_version(config) == version, "manuscript version != package version"
+    for filename in ("codemeta.json", ".zenodo.json"):
+        assert json.loads(_read(filename))["version"] == version, filename
     package_json = ROOT / "package.json"
     if package_json.is_file():
         assert (
@@ -160,6 +162,55 @@ def test_version_consistency() -> None:
         )
         assert match is not None, "Cargo workspace version missing"
         assert match.group(1) == version, "Cargo workspace version != package version"
+
+
+def test_resolved_figures_use_tracked_assets() -> None:
+    base = ROOT / "docs" / "manuscript"
+    figures = set()
+    for name in _manuscript_files(_read("docs/manuscript/config.yaml")):
+        section = base / name
+        for target in re.findall(r"^!\[.*?\]\(([^)]+)\)", section.read_text(encoding="utf-8"), re.M):
+            asset = (section.parent / target).resolve()
+            assert asset.parent == base / "figures" and asset.is_file(), (name, target)
+            figures.add(asset)
+    assert figures == set((base / "figures").glob("*.png"))
+
+
+def test_publication_metadata() -> None:
+    import runpy
+
+    import pytest
+    import yaml
+
+    metadata = runpy.run_path(str(ROOT / "scripts" / "manuscript_publication.py"))
+    publication_record = metadata["publication_record"]
+    repository = metadata["REPOSITORY"]
+
+    version = tomllib.loads(_read("pyproject.toml"))["project"]["version"]
+    config = yaml.safe_load(_read("docs/manuscript/config.yaml"))
+    citation = yaml.safe_load(_read("CITATION.cff"))
+    zenodo = json.loads(_read(".zenodo.json"))
+    variables = {"PACKAGE_VERSION": version, "GITHUB_SOURCE_URL": repository + "/tree/1d3dcf4bb2954a66ca005af2f8e2e96e6cff1196"}
+    record = publication_record(variables, config, citation, zenodo)
+    archived = next(item for item in citation["references"] if item.get("version") == "0.9.3")
+    assert archived["doi"] == "10.5281/zenodo.24352380"
+    assert archived["url"] == repository + "/releases/tag/v0.9.3"
+    if config["publication"]["release_status"] == "unreleased":
+        assert record == {"release_status": "unreleased", "source_url": variables["GITHUB_SOURCE_URL"]}
+        with pytest.raises(ValueError, match="release DOI"):
+            publication_record(variables, config, dict(citation, doi=archived["doi"]), zenodo)
+    with pytest.raises(ValueError, match="Zenodo"):
+        publication_record(variables, config, citation, dict(zenodo, related_identifiers=[]))
+
+    # Replay the historical release contract without assigning its DOI to development.
+    released = {"paper": {"version": archived["version"]}, "publication": {"doi": archived["doi"]}}
+    deposit = {"version": archived["version"], "related_identifiers": [{"identifier": archived["url"]}]}
+    package = {"PACKAGE_VERSION": archived["version"]}
+    result = publication_record(package, released, archived, deposit)
+    assert result["github_release"] == archived["url"]
+    assert result["doi_url"] == "https://doi.org/" + archived["doi"]
+    with pytest.raises(ValueError, match="DOIs"):
+        publication_record(package, released, dict(archived, doi=""), deposit)
 
 
 def test_api_and_verification_surfaces() -> None:
