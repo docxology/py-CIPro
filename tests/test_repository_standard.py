@@ -199,6 +199,9 @@ def test_publication_metadata() -> None:
         assert record == {"release_status": "unreleased", "source_url": variables["GITHUB_SOURCE_URL"]}
         with pytest.raises(ValueError, match="release DOI"):
             publication_record(variables, config, dict(citation, doi=archived["doi"]), zenodo)
+        for stale in ({"doi": archived["doi"]}, {"publication_date": "2026-11-18"}):
+            with pytest.raises(ValueError, match="Zenodo"):
+                publication_record(variables, config, citation, {**zenodo, **stale})
     with pytest.raises(ValueError, match="Zenodo"):
         publication_record(variables, config, citation, dict(zenodo, related_identifiers=[]))
 
@@ -209,8 +212,25 @@ def test_publication_metadata() -> None:
     result = publication_record(package, released, archived, deposit)
     assert result["github_release"] == archived["url"]
     assert result["doi_url"] == "https://doi.org/" + archived["doi"]
+    undated = dict(archived)
+    del undated["date-released"]
+    with pytest.raises(ValueError, match="release date"):
+        publication_record(package, released, undated, deposit)
+    conflicting = dict(released, publication=dict(released["publication"], intended_version="0.9.2"))
+    with pytest.raises(ValueError, match="intended"):
+        publication_record(package, conflicting, archived, deposit)
     with pytest.raises(ValueError, match="DOIs"):
         publication_record(package, released, dict(archived, doi=""), deposit)
+
+
+def test_offline_manifest_identifies_snapshot(tmp_path: Path) -> None:
+    import runpy
+
+    renderer = runpy.run_path(str(ROOT / "scripts" / "render_manuscript.py"))
+    manifest = renderer["render"](ROOT, tmp_path)
+    assert manifest["snapshot_version"] == "0.9.3"
+    project = tomllib.loads(_read("pyproject.toml"))["project"]
+    assert manifest["version"] == project["version"]
 
 
 def test_api_and_verification_surfaces() -> None:

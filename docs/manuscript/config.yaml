@@ -33,6 +33,7 @@ publication:
   release_status: unreleased
   intended_version: "2026.12.30"
   last_published_version: "0.9.3"
+  resolved_snapshot_version: "0.9.3"
 
 # Canonical ordered section list for the docxology public-repository standard
 # and scripts/render_manuscript.py.

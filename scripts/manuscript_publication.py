@@ -1,6 +1,7 @@
 """Keep development manuscripts separate from archived release identities."""
 
 import re
+from datetime import date
 
 REPOSITORY = "https://github.com/docxology/py-CIPro"
 
@@ -16,6 +17,8 @@ def publication_record(variables, config, citation, zenodo):
     if status == "unreleased":
         if publication.get("intended_version") != version:
             raise ValueError("Planned manuscript version must match the package")
+        if zenodo.get("doi") or zenodo.get("publication_date"):
+            raise ValueError("Development builds cannot claim a Zenodo release DOI or date")
         if doi or citation.get("doi") or citation.get("date-released") or any(
             item.get("type") == "doi" for item in citation.get("identifiers", ())
         ):
@@ -23,6 +26,11 @@ def publication_record(variables, config, citation, zenodo):
         url = REPOSITORY
         record = {"release_status": status, "source_url": variables["GITHUB_SOURCE_URL"]}
     elif status == "published":
+        if publication.get("intended_version", version) != version:
+            raise ValueError("Published and intended versions disagree")
+        released = str(citation.get("date-released", ""))
+        if not released or date.fromisoformat(released).isoformat() != released:
+            raise ValueError("A published citation needs a release date")
         url = f"{REPOSITORY}/releases/tag/v{version}"
         record = {"github_release": url}
         if citation.get("doi") != doi:

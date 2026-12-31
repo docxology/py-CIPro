@@ -244,6 +244,7 @@ def render(
         "schema": "docxology-manuscript-render/2",
         "title": title,
         "version": version,
+        "snapshot_version": config.get("publication", {}).get("resolved_snapshot_version", version),
         "sources": {name: _sha256(base / name) for name in names},
         "bibliography": _sha256(base / "references.bib"),
         "config": _sha256(base / "config.yaml"),
@@ -342,7 +343,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"manuscript render failed: {error}", file=sys.stderr)
         return 2
     print(
-        f"rendered {manifest['title']} v{manifest['version']} -> {manifest['formats']}"
+        f"rendered {manifest['title']} snapshot v{manifest['snapshot_version']} "
+        f"with project v{manifest['version']} -> {manifest['formats']}"
     )
     rendered_outputs = manifest["outputs"]
     if isinstance(rendered_outputs, dict):
