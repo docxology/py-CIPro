@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "py-CIPro",
   "description": "Zenodo: 10.5281/zenodo.24352380 (version 0.9.3) \u00b7 10.5281/zenodo.24352379 (all versions)",
-  "version": "0.9.3",
+  "version": "2026.12.30",
   "license": "https://spdx.org/licenses/GPL-3.0-only",
   "codeRepository": "https://github.com/docxology/py-CIPro",
   "author": [

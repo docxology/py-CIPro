@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "py-CIPro"
-version = "0.9.3"
+version = "2026.12.30"
 description = "Python interface to the upstream CIPro Wolfram Language package"
 readme = "README.md"
 requires-python = ">=3.11"

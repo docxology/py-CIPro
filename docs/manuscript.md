@@ -166,8 +166,15 @@ regenerated files into `src/py_cipro/research_data/`; the offline
 
 ## Cite and archive a version
 
-The render writes the GitHub tag URL into the manuscript and validates it
-against `CITATION.cff` and `.zenodo.json`. For a Zenodo deposit, reserve a
+Development renders link to the exact Git commit. With
+`publication.release_status: unreleased`, use the repository URL in
+`CITATION.cff` and the related software identifier in `.zenodo.json`.
+Omit top-level citation dates and DOIs until release. Keep the
+[0.9.3 DOI](https://doi.org/10.5281/zenodo.24352380) under citation references.
+
+For an authorized release, set `publication.release_status` to `published`,
+remove `intended_version`, add the citation release date and use the exact
+GitHub tag URL in both metadata files. For a Zenodo deposit, reserve a
 production **version DOI** on the draft, then set the identifier in both
 `publication.doi` in `docs/manuscript/config.yaml` and `doi` in
 `CITATION.cff`. The template prints it as a clickable link on the cover.

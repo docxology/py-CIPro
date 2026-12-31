@@ -11,6 +11,7 @@ import tomllib
 from types import SimpleNamespace
 
 from check_intersections import configuration_euler
+from manuscript_publication import REPOSITORY
 from py_cipro import FUNCTIONS, MODIFICATIONS, PROPERTIES
 from py_cipro._dashboard_examples import EXAMPLES
 from py_cipro._native import NATIVE_FUNCTIONS, NATIVE_MODIFICATIONS, NATIVE_PROPERTIES
@@ -305,10 +306,12 @@ def build_variables(root):
     source_commit = subprocess.check_output(
         ["git", "rev-parse", "--verify", "HEAD"], cwd=root, stdin=subprocess.DEVNULL, text=True
     ).strip()
+    source_url = f"{REPOSITORY}/tree/{source_commit}"
     variables = {
         "PACKAGE_NAME": software["name"],
         "PACKAGE_VERSION": software["version"],
-        "GITHUB_RELEASE_URL": f"https://github.com/docxology/py-CIPro/releases/tag/v{software['version']}",
+        "GITHUB_SOURCE_URL": source_url,
+        "GITHUB_SOURCE_LINK": f"[source revision]({source_url})",
         "PACKAGE_LICENSE": software["license"],
         "PYTHON_REQUIRES": software["requires_python"],
         "SOURCE_SHORT_COMMIT": source_commit[:12],
@@ -379,6 +382,7 @@ def build_variables(root):
         "scripts/cubic_refinement.py",
         "scripts/index_divisibility.py",
         "scripts/manuscript_analysis.py",
+        "scripts/manuscript_publication.py",
         "scripts/manuscript_variables.py",
         "scripts/render_figures.py",
         "scripts/render_graphical_abstract.py",

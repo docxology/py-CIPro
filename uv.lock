@@ -1029,7 +1029,7 @@ wheels = [
 
 [[package]]
 name = "py-cipro"
-version = "0.9.3"
+version = "2026.12.30"
 source = { editable = "." }
 dependencies = [
     { name = "requests" },
